@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>LEVEL UP – Академия киберспорта Москвы</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+        :root{
+            --bg:#0a0a0a;
+            --accent:#9333ea;
+            --accent2:#3b82f6;
+            --text:#f3f4f6;
+            --card:#111113;
+        }
+        *{box-sizing:border-box;margin:0;padding:0;}
+        body{font-family:'Orbitron',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+        header{
+            background: linear-gradient(135deg,var(--accent),var(--accent2));
+            padding:60px 20px 40px;
+            text-align:center;
+            clip-path: polygon(0 0,100% 0,100% 90%,0 100%);
+        }
+        header h1{font-size:2.8rem;letter-spacing:2px;}
+        header p{font-size:1.2rem;margin-top:10px;opacity:.9;}
+        section{padding:40px 20px;max-width:1000px;margin:auto;}
+        h2{font-size:2rem;margin-bottom:20px;text-transform:uppercase;letter-spacing:1px;}
+        .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}
+        .card{background:var(--card);border:1px solid #222;border-radius:12px;padding:25px;transition:transform .3s,box-shadow .3s;}
+        .card:hover{transform:translateY(-5px);box-shadow:0 0 20px var(--accent);}
+        .price{font-size:1.5rem;color:var(--accent);}
+        ul{list-style:none;padding-left:0;}
+        ul li:before{content:"▹ ";color:var(--accent2);margin-right:8px;}
+        .btn{
+            display:inline-block;margin-top:15px;padding:12px 25px;
+            background:linear-gradient(135deg,var(--accent),var(--accent2));
+            color:#fff;text-decoration:none;border-radius:30px;font-weight:700;
+            transition:.3s;
+        }
+        .btn:hover{box-shadow:0 0 15px var(--accent);}
+        footer{
+            text-align:center;padding:30px 10px;font-size:.9rem;
+            background:#000;color:#666;
+            clip-path: polygon(0 20%,100% 0,100% 100%,0 100%);
+        }
+        /* анимация фона */
+        @keyframes bgPan{
+            0%{background-position:0% 50%;}
+            50%{background-position:100% 50%;}
+            100%{background-position:0% 50%;}
+        }
+        header{
+            background-size:400% 400%;
+            animation:bgPan 12s ease infinite;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>LEVEL UP</h1>
+    <p>Первый в Москве клуб с профессиональной академией киберспорта</p>
+</header>
+
+<section>
+    <h2>Академия киберспорта</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Counter-Strike 2</h3>
+            <ul>
+                <li>Стрельба и механика</li>
+                <li>Тактика на картах</li>
+                <li>Командная игра</li>
+            </ul>
+            <span class="price">600 ₽ / 2 ч</span><br>
+            <a href="#form" class="btn">Записаться</a>
+        </div>
+        <div class="card">
+            <h3>Dota 2</h3>
+            <ul>
+                <li>Драфт и мета</li>
+                <li>Микроконтроль</li>
+                <li>Дековка линий</li>
+            </ul>
+            <span class="price">600 ₽ / 2 ч</span><br>
+            <a href="#form" class="btn">Записаться</a>
+        </div>
+        <div class="card">
+            <h3>Fortnite</h3>
+            <ul>
+                <li>Билды и редакты</li>
+                <li>Aim-тренировки</li>
+                <li>Ротации в строе</li>
+            </ul>
+            <span class="price">600 ₽ / 2 ч</span><br>
+            <a href="#form" class="btn">Записаться</a>
+        </div>
+        <div class="card">
+            <h3>Valorant</h3>
+            <ul>
+                <li>Абилки агентов</li>
+                <li>Рекойлы оружия</li>
+                <li>Пик карты</li>
+            </ul>
+            <span class="price">600 ₽ / 2 ч</span><br>
+            <a href="#form" class="btn">Записаться</a>
+        </div>
+    </div>
+</section>
+
+<section>
+<h2>Цены и абонементы</h2>
+    <div class="grid">
+        <div class="card"><h3>Разовая тренировка</h3><p class="price">600 ₽</p><p>2 часа с тренером</p></div>
+        <div class="card"><h3>8 тренировок</h3><p class="price">4 000 ₽</p><p>Экономия 800 ₽</p></div>
+        <div class="card"><h3>Месяц безлимит</h3><p class="price">12 000 ₽</p><p>Тренировки + игровое время</p></div>
+    </div>
+</section>
+
+<section id="form">
+    <h2>Запишись на тренировку</h2>
+    <form onsubmit="saveForm(event)">
+        <input type="text" id="name" placeholder="Имя и фамилия" required><br><br>
+        <input type="tel" id="phone" placeholder="Телефон" required><br><br>
+        <select id="game" required>
+            <option value="">Выбери игру</option>
+            <option>CS2</option>
+            <option>Dota 2</option>
+            <option>Fortnite</option>
+            <option>Valorant</option>
+        </select><br><br>
+        <button type="submit" class="btn">Отправить заявку</button>
+    </form>
+    <p id="confirm" style="color:#9333ea;margin-top:15px;"></p>
+</section>
+
+<section>
+    <h2>Контакты</h2>
+    <p>📍 Москва, м. Орехово, ТЦ «Орехово», 1 этаж</p>
+    <p>📞 +7 495 123-45-67</p>
+    <p>✉️ info@cyberhubacademy.ru</p>
+    <p>🕒 Пн–Вс 12:00–22:00</p>
+</section>
+
+<footer>
+    © 2025 CyberHub.Academy – школа №1520 им. Капцовых. Проект Ибрагимова Т., Нусхаева А., Огнева П.
+</footer>
+
+<script>
+function saveForm(e){
+    e.preventDefault();
+    const data = {
+        name: document.getElementById('name').value,
+        phone: document.getElementById('phone').value,
+        game: document.getElementById('game').value,
+        time: new Date().toLocaleString('ru-RU')
+    };
+    const txt = Заявка CyberHub\nИмя: ${data.name}\nТелефон: ${data.phone}\nИгра: ${data.game}\nДата: ${data.time}\n---\n;
+    // создаём Blob и скачиваем
+    const blob = new Blob([txt], {type:'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'заявка_cyberhub.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+    document.getElementById('confirm').textContent = 'Заявка сохранена! Мы свяжемся в течение дня.';
+    e.target.reset();
+}
+</script>
+</body>
+</html>
